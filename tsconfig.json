@@ -1,0 +1,16 @@
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "types": ["node"],
+        "declaration": false,
+        "isolatedDeclarations": false
+    },
+    "include": [
+        "*.ts",
+        "types",
+        "packages/*/tests",
+        ".github/scripts",
+        ".github/tests",
+        "scripts"
+    ]
+}
