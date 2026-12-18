@@ -1,0 +1,15 @@
+{
+    "name": "autogroove-plugin",
+    "version": "0.0.0",
+    "private": true,
+    "license": "AGPL-3.0-or-later",
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc -p tsconfig.json",
+        "validate": "claude plugin validate . --strict",
+        "test:mod": "claude plugin test ."
+    },
+    "devDependencies": {
+        "@anthropic-ai/claude-code": "2.1.337"
+    }
+}

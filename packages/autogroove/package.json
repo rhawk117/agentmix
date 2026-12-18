@@ -1,0 +1,47 @@
+{
+    "name": "autogroove",
+    "version": "0.0.0",
+    "description": "Procedural dance music that reacts to events: genres, tracks, stems and a reactive mixer.",
+    "keywords": [
+        "music",
+        "procedural",
+        "generative",
+        "dance",
+        "strudel",
+        "claude-code"
+    ],
+    "homepage": "https://github.com/rhawk117/autogroove#readme",
+    "bugs": {
+        "url": "https://github.com/rhawk117/autogroove/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/rhawk117/autogroove.git",
+        "directory": "packages/autogroove"
+    },
+    "license": "MIT",
+    "author": "Ryan (https://github.com/rhawk117)",
+    "type": "module",
+    "sideEffects": false,
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "scripts": {
+        "build": "bun build ./src/index.ts --outdir dist --target browser --format esm --packages external --sourcemap=linked && tsc -p tsconfig.build.json",
+        "typecheck": "tsc -p tsconfig.json",
+        "check:package": "publint && attw --pack . --profile esm-only"
+    },
+    "dependencies": {
+        "pure-rand": "8.4.2"
+    }
+}

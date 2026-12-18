@@ -1,0 +1,16 @@
+{
+    "name": "autogroove-demo",
+    "version": "0.0.0",
+    "private": true,
+    "license": "AGPL-3.0-or-later",
+    "type": "module",
+    "scripts": {
+        "dev": "bun ./index.html",
+        "build": "bun build ./index.html --outdir dist --minify --sourcemap=linked",
+        "typecheck": "tsc -p tsconfig.json"
+    },
+    "dependencies": {
+        "autogroove": "workspace:*",
+        "autogroove-strudel": "workspace:*"
+    }
+}

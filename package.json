@@ -1,0 +1,51 @@
+{
+    "name": "autogroove-workspace",
+    "private": true,
+    "type": "module",
+    "packageManager": "bun@1.4.4",
+    "workspaces": [
+        "packages/*",
+        "apps/*",
+        "plugin"
+    ],
+    "engines": {
+        "node": ">=26.15.0"
+    },
+    "scripts": {
+        "build": "bun run --filter './packages/*' build && bun run --filter './apps/*' build",
+        "typecheck": "tsc -p tsconfig.json && bun run --filter '*' typecheck",
+        "lint": "prek run --all-files --group lint",
+        "format": "prek run --all-files --group format",
+        "test": "AUTOGROOVE_TIER=standard vitest run",
+        "test:smoke": "AUTOGROOVE_TIER=smoke vitest run --tags-filter='!slow'",
+        "test:deep": "AUTOGROOVE_TIER=deep vitest run",
+        "test:watch": "AUTOGROOVE_TIER=smoke vitest --tags-filter='!slow'",
+        "demo:dev": "bun run --filter './apps/demo' dev",
+        "demo:build": "bun run --filter './apps/demo' build",
+        "check": "bun run lint && bun run typecheck && bun run test && bun run build",
+        "format:check": "prettier --check .",
+        "hooks": "prek install",
+        "mutate": "AUTOGROOVE_TIER=smoke AUTOGROOVE_SEED=20261218 stryker run",
+        "mutate:incremental": "AUTOGROOVE_TIER=smoke AUTOGROOVE_SEED=20261218 stryker run --incremental",
+        "release:plan": "bun scripts/release_plan.ts",
+        "release:notes": "bun scripts/release_notes.ts"
+    },
+    "devDependencies": {
+        "@arethetypeswrong/cli": "0.18.5",
+        "@fast-check/vitest": "0.6.1",
+        "@j178/prek": "0.6.0",
+        "@stryker-mutator/core": "10.1.1",
+        "@stryker-mutator/vitest-runner": "10.1.1",
+        "@stylistic/eslint-plugin": "6.0.1",
+        "@types/node": "26.6.11",
+        "eslint-plugin-sonarjs": "4.2.3",
+        "fast-check": "4.11.0",
+        "markdownlint-cli2": "0.24.2",
+        "oxlint": "1.96.0",
+        "oxlint-tsgolint": "7.0.2009",
+        "prettier": "3.10.2",
+        "publint": "0.3.25",
+        "typescript": "7.0.2",
+        "vitest": "5.1.2"
+    }
+}
