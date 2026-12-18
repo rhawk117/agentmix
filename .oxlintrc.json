@@ -324,7 +324,7 @@
                         "patterns": [
                             {
                                 "group": ["@strudel/*", "agentmix-strudel"],
-                                "message": "The core stays MIT and backend-neutral; Strudel code belongs in agentmix-strudel."
+                                "message": "The core stays Apache-2.0 and backend-neutral; Strudel code belongs in agentmix-strudel."
                             }
                         ]
                     }

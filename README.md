@@ -6,9 +6,10 @@ This repository is the TypeScript rebuild of the Session groove prototype. `docs
 
 | Workspace                   | Purpose                                         | License           |
 | --------------------------- | ----------------------------------------------- | ----------------- |
-| `packages/agentmix`         | Generator and reactive mixer, backend-neutral   | MIT               |
+| `packages/agentmix`         | Generator and reactive mixer, backend-neutral   | Apache-2.0        |
 | `packages/agentmix-strudel` | Plays tracks with [Strudel](https://strudel.cc) | AGPL-3.0-or-later |
 | `apps/demo`                 | Browser demo                                    | AGPL-3.0-or-later |
+| `plugin`                    | Claude Code plugin that logs session events     | Apache-2.0        |
 
 ## Requirements
 

@@ -4,10 +4,10 @@ Procedural dance music that reacts to events you name. A Bun workspace with four
 
 | Path                        | What it is                                                                       | License           |
 | --------------------------- | -------------------------------------------------------------------------------- | ----------------- |
-| `packages/agentmix`         | The core: genres, tracks, stems, the reactive mixer. No audio, DOM or Strudel    | MIT               |
+| `packages/agentmix`         | The core: genres, tracks, stems, the reactive mixer. No audio, DOM or Strudel    | Apache-2.0        |
 | `packages/agentmix-strudel` | The adapter that plays a track with Strudel                                      | AGPL-3.0-or-later |
 | `apps/demo`                 | The browser demo, built with Bun's HTML bundler                                  | AGPL-3.0-or-later |
-| `plugin`                    | The Claude Code plugin: manifest and hooks that log session events for the mixer | AGPL-3.0-or-later |
+| `plugin`                    | The Claude Code plugin: manifest and hooks that log session events for the mixer | Apache-2.0        |
 
 Only `agentmix` is published to npm. The others are private.
 

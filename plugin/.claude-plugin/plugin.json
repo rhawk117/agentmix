@@ -9,7 +9,7 @@
     },
     "homepage": "https://github.com/rhawk117/agentmix",
     "repository": "https://github.com/rhawk117/agentmix",
-    "license": "AGPL-3.0-or-later",
+    "license": "Apache-2.0",
     "keywords": ["music", "procedural", "strudel", "session"],
     "network": {
         "hosts": []

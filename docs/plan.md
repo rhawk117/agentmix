@@ -5,8 +5,9 @@ Turn the Session groove prototype into a Bun workspace: a library package (`pack
 ## Decisions (settled)
 
 1. **Split core and adapter, because Strudel is AGPL-3.0-or-later.**
-   - `packages/agentmix` is the generator: pure TypeScript, no Strudel, no audio, outputting a backend-neutral score. It is MIT.
-   - `packages/agentmix-strudel` is the thin adapter that turns the score into Strudel patterns. It is AGPL.
+   - `packages/agentmix` is the generator: pure TypeScript, no Strudel, no audio, outputting a backend-neutral score. It is Apache-2.0.
+   - `packages/agentmix-strudel` is the thin adapter that turns the score into Strudel patterns. It is AGPL, because it builds on Strudel.
+   - Everything else we own outright, including the Claude Code plugin, is Apache-2.0.
 2. **Bun for install, scripts and bundling; Vitest runs on Node.** Node is pinned to the current LTS line, Node 26 'Lithium' (26.15.0, released 2026-12-09), through `.node-version` and `engines.node: ">=26.15.0"`. Vitest needs Node 22.12 or later, and running it on Bun's runtime has open bugs (bun#4145, vitest#8232).
 3. **The favorite (seed 0l2hz3) becomes a named preset.** It's "Warehouse techno: 0l2hz3": Ab minor, 128 bpm, XR10 kit, 52% swing, verse Abm7 Abm7 Abm7 Bmaj7, chorus Abm7 Emaj7, a one-bar bell hook with a fixed rhythm, and dotted-eighth stab delay. It's built by the new engine from that recipe, not replayed from the old snapshot.
 4. **The drum kits ship in the demo only.** They have no stated license, so they live in `apps/demo/public/kits` with a credits note and stay out of every package. The demo defines them with the same `createKit` builder users get, so replacing them before a public release is a data change, not a code change.
@@ -35,7 +36,7 @@ agentmix/
 ├── .github/                  # CI, release, nightly deep checks, weekly audit, code scanning; the narrator and reporter scripts and their tests
 ├── docs/plan.md              # this plan
 ├── packages/
-│   ├── agentmix/           # MIT core
+│   ├── agentmix/           # Apache-2.0 core
 │   │   ├── src/
 │   │   │   ├── index.ts      # public API only
 │   │   │   ├── types.ts      # NonEmptyArray; later Track, Stem, Bar, Note
@@ -58,7 +59,7 @@ agentmix/
 │   └── demo/                 # AGPL; Bun HTML bundler
 │       ├── index.html
 │       └── src/              # UI, mixer wiring, limiter; samples go in public/ when ported
-└── plugin/                   # AGPL Claude Code plugin
+└── plugin/                   # Apache-2.0 Claude Code plugin
     ├── .claude-plugin/plugin.json
     ├── hooks/                # hooks.json and forward_event.ts, which log mixer events
     ├── src/events.ts         # Claude Code event to mixer event map

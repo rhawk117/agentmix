@@ -19,7 +19,7 @@
         "url": "git+https://github.com/rhawk117/agentmix.git",
         "directory": "packages/agentmix"
     },
-    "license": "MIT",
+    "license": "Apache-2.0",
     "author": "Ryan (https://github.com/rhawk117)",
     "type": "module",
     "sideEffects": false,

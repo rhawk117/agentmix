@@ -15,4 +15,4 @@ The full API is being built; see the [plan](https://github.com/rhawk117/agentmix
 
 ## License
 
-MIT
+Apache-2.0
