@@ -147,7 +147,7 @@ const VITEST = JSON.stringify({
 
 const STRYKER = JSON.stringify({
     files: {
-        'packages/autogroove/src/rhythm/steps.ts': {
+        'packages/agentmix/src/rhythm/steps.ts': {
             mutants: [
                 {
                     status: 'Killed',

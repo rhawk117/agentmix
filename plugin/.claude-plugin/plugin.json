@@ -1,14 +1,14 @@
 {
-    "name": "autogroove",
-    "displayName": "Autogroove",
+    "name": "agentmix",
+    "displayName": "Agentmix",
     "version": "0.0.0",
     "description": "Procedural dance music that follows your Claude Code session: prompts, tool calls, subagents and compaction drive the mix.",
     "author": {
         "name": "Ryan",
         "url": "https://github.com/rhawk117"
     },
-    "homepage": "https://github.com/rhawk117/autogroove",
-    "repository": "https://github.com/rhawk117/autogroove",
+    "homepage": "https://github.com/rhawk117/agentmix",
+    "repository": "https://github.com/rhawk117/agentmix",
     "license": "AGPL-3.0-or-later",
     "keywords": ["music", "procedural", "strudel", "session"],
     "network": {

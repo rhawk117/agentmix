@@ -25,8 +25,8 @@
         "skipLibCheck": true,
         "noEmit": true,
         "paths": {
-            "autogroove": ["./packages/autogroove/src/index.ts"],
-            "autogroove-strudel": ["./packages/autogroove-strudel/src/index.ts"]
+            "agentmix": ["./packages/agentmix/src/index.ts"],
+            "agentmix-strudel": ["./packages/agentmix-strudel/src/index.ts"]
         },
         "erasableSyntaxOnly": true
     }

@@ -39,11 +39,11 @@ build: ## Build the libraries (JS and .d.ts) and the demo
 	$(BUN) run build
 
 package: ## Build the core and check what npm would publish (publint, attw)
-	$(BUN) run --filter autogroove build
-	$(BUN) run --filter autogroove check:package
+	$(BUN) run --filter agentmix build
+	$(BUN) run --filter agentmix check:package
 
 validate: ## Validate the Claude Code plugin strictly
-	$(BUN) run --filter autogroove-plugin validate
+	$(BUN) run --filter agentmix-plugin validate
 
 demo: ## Start the demo dev server
 	$(BUN) run demo:dev

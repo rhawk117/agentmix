@@ -1,7 +1,7 @@
 import { fastcat, pure, silence } from '@strudel/pattern';
 import type { Pattern } from '@strudel/pattern';
-import { STEPS_PER_BAR } from 'autogroove';
-import type { Steps } from 'autogroove';
+import { STEPS_PER_BAR } from 'agentmix';
+import type { Steps } from 'agentmix';
 
 export interface SoundEvent {
     readonly s: string;

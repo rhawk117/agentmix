@@ -20,20 +20,20 @@ Every test file follows these rules, on top of `.claude/rules/typescript.md`. Ea
 3. Plugin tests end in `.spec.ts`, because `claude plugin test` claims every `.test.ts` under `plugin/` for the mod's own tests. `[vitest]`
 4. Import the code under test through the package's `src/index.ts`, so tests exercise the public API. `[review]`
 
-| Project              | Root                          | Files                                                      |
-| -------------------- | ----------------------------- | ---------------------------------------------------------- |
-| `autogroove`         | `packages/autogroove`         | `tests/**/*.test.ts`                                       |
-| `autogroove-strudel` | `packages/autogroove-strudel` | `tests/**/*.test.ts`                                       |
-| `plugin`             | `plugin`                      | `tests/**/*.spec.ts`                                       |
-| `tooling`            | repository root               | `.github/tests/**/*.test.ts`, `scripts/tests/**/*.test.ts` |
+| Project            | Root                        | Files                                                      |
+| ------------------ | --------------------------- | ---------------------------------------------------------- |
+| `agentmix`         | `packages/agentmix`         | `tests/**/*.test.ts`                                       |
+| `agentmix-strudel` | `packages/agentmix-strudel` | `tests/**/*.test.ts`                                       |
+| `plugin`           | `plugin`                    | `tests/**/*.spec.ts`                                       |
+| `tooling`          | repository root             | `.github/tests/**/*.test.ts`, `scripts/tests/**/*.test.ts` |
 
 </suite>
 
 <tags_and_tiers>
 
 1. Every `describe` carries exactly one area tag (`random`, `rhythm`, `theory`, `melody`, `genre`, `track`, `mixer`, `samples`, `adapter`, `plugin`, `scripts`) and one kind tag (`unit`, `property`, `golden`). Add `slow` when one run takes over a second. A tag missing from `vitest.config.ts` fails the run and the typecheck. `[vitest: strictTags]` `[tsc: TestTags]` `[review]` for one of each.
-2. Never set `numRuns` or a time limit in a test. `AUTOGROOVE_TIER` sizes every property: `smoke` 25 runs and skips `slow`, `standard` 200, `deep` 5,000. `[review]`
-3. To replay a whole run, set `AUTOGROOVE_SEED`. To replay one failure, pass the printed `seed` and `path` to that property, as in `test.prop([stepGrid()], { seed: 1234, path: '0:1' })`, and remove them once it passes. `[review]`
+2. Never set `numRuns` or a time limit in a test. `AGENTMIX_TIER` sizes every property: `smoke` 25 runs and skips `slow`, `standard` 200, `deep` 5,000. `[review]`
+3. To replay a whole run, set `AGENTMIX_SEED`. To replay one failure, pass the printed `seed` and `path` to that property, as in `test.prop([stepGrid()], { seed: 1234, path: '0:1' })`, and remove them once it passes. `[review]`
 
 </tags_and_tiers>
 

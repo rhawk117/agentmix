@@ -64,7 +64,7 @@ function readSeed(requested: string | null): number | null {
 
     if (!Number.isSafeInteger(seed)) {
         throw new InvalidSeedError(
-            `AUTOGROOVE_SEED must be an integer, got "${requested}"`,
+            `AGENTMIX_SEED must be an integer, got "${requested}"`,
         );
     }
 
@@ -80,7 +80,7 @@ function readTier(requested: string): PropertyTier {
         const known = Object.keys(TIERS).join(', ');
 
         throw new UnknownTierError(
-            `AUTOGROOVE_TIER must be one of ${known}, got "${requested}"`,
+            `AGENTMIX_TIER must be one of ${known}, got "${requested}"`,
         );
     }
 
@@ -95,13 +95,13 @@ interface ProjectSpec {
 
 const PROJECTS: readonly ProjectSpec[] = [
     {
-        name: 'autogroove',
-        root: 'packages/autogroove',
+        name: 'agentmix',
+        root: 'packages/agentmix',
         include: ['tests/**/*.test.ts'],
     },
     {
-        name: 'autogroove-strudel',
-        root: 'packages/autogroove-strudel',
+        name: 'agentmix-strudel',
+        root: 'packages/agentmix-strudel',
         include: ['tests/**/*.test.ts'],
     },
     {
@@ -123,8 +123,8 @@ function toProject(spec: ProjectSpec): TestProjectInlineConfiguration {
     };
 }
 
-const tier = readTier(process.env['AUTOGROOVE_TIER'] ?? 'standard');
-const seed = readSeed(process.env['AUTOGROOVE_SEED'] ?? null);
+const tier = readTier(process.env['AGENTMIX_TIER'] ?? 'standard');
+const seed = readSeed(process.env['AGENTMIX_SEED'] ?? null);
 const thisFile = fileURLToPath(import.meta.url);
 
 // NOTE:: this file is also the setup file, so every test worker applies the tier and seed to fast-check

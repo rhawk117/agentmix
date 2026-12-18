@@ -1,5 +1,5 @@
 import { fc, test } from '@fast-check/vitest';
-import { STEPS_PER_BAR, steps } from 'autogroove';
+import { STEPS_PER_BAR, steps } from 'agentmix';
 import { describe, expect } from 'vitest';
 
 import { stepsToPattern } from '../../src/index.ts';

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { REPOSITORY_ROOT, runScript } from './support/script_harness.ts';
 
 const SCRIPT = '.claude/hooks/suppressions.sh';
-const TARGET = `${REPOSITORY_ROOT}/packages/autogroove/src/types.ts`;
+const TARGET = `${REPOSITORY_ROOT}/packages/agentmix/src/types.ts`;
 
 interface EditPayload {
     readonly filePath: string;
@@ -54,7 +54,7 @@ describe('suppressions.sh', { tags: ['scripts', 'unit'] }, () => {
             hookSpecificOutput: {
                 hookEventName: 'PreToolUse',
                 permissionDecision: 'ask',
-                permissionDecisionReason: `This edit adds suppressions to packages/autogroove/src/types.ts:\n${added}`,
+                permissionDecisionReason: `This edit adds suppressions to packages/agentmix/src/types.ts:\n${added}`,
             },
         });
     });

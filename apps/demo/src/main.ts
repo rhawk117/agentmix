@@ -1,6 +1,6 @@
-import { createRng, STEPS_PER_BAR, steps } from 'autogroove';
-import type { Steps } from 'autogroove';
-import { stepsToPattern } from 'autogroove-strudel';
+import { createRng, STEPS_PER_BAR, steps } from 'agentmix';
+import type { Steps } from 'agentmix';
+import { stepsToPattern } from 'agentmix-strudel';
 
 const GROOVES = [
     'x...x...x...x...',

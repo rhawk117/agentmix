@@ -1,12 +1,12 @@
-# autogroove: plan
+# agentmix: plan
 
-Turn the Session groove prototype into a Bun workspace: a library package (`packages/autogroove`) that reads like library code, and the browser demo as a separate workspace that consumes it.
+Turn the Session groove prototype into a Bun workspace: a library package (`packages/agentmix`) that reads like library code, and the browser demo as a separate workspace that consumes it.
 
 ## Decisions (settled)
 
 1. **Split core and adapter, because Strudel is AGPL-3.0-or-later.**
-   - `packages/autogroove` is the generator: pure TypeScript, no Strudel, no audio, outputting a backend-neutral score. It is MIT.
-   - `packages/autogroove-strudel` is the thin adapter that turns the score into Strudel patterns. It is AGPL.
+   - `packages/agentmix` is the generator: pure TypeScript, no Strudel, no audio, outputting a backend-neutral score. It is MIT.
+   - `packages/agentmix-strudel` is the thin adapter that turns the score into Strudel patterns. It is AGPL.
 2. **Bun for install, scripts and bundling; Vitest runs on Node.** Node is pinned to the current LTS line, Node 26 'Lithium' (26.15.0, released 2026-12-09), through `.node-version` and `engines.node: ">=26.15.0"`. Vitest needs Node 22.12 or later, and running it on Bun's runtime has open bugs (bun#4145, vitest#8232).
 3. **The favorite (seed 0l2hz3) becomes a named preset.** It's "Warehouse techno: 0l2hz3": Ab minor, 128 bpm, XR10 kit, 52% swing, verse Abm7 Abm7 Abm7 Bmaj7, chorus Abm7 Emaj7, a one-bar bell hook with a fixed rhythm, and dotted-eighth stab delay. It's built by the new engine from that recipe, not replayed from the old snapshot.
 4. **The drum kits ship in the demo only.** They have no stated license, so they live in `apps/demo/public/kits` with a credits note and stay out of every package. The demo defines them with the same `createKit` builder users get, so replacing them before a public release is a data change, not a code change.
@@ -19,7 +19,7 @@ The workspace, tooling, hooks, CI, mutation testing, the npm release flow and th
 ## Workspace layout
 
 ```text
-autogroove/
+agentmix/
 ├── package.json              # bun workspaces: packages/*, apps/*, plugin; root scripts
 ├── bunfig.toml               # exact versions, 14-day release cooldown
 ├── .node-version             # Node 26 LTS, which runs Vitest and prek's hooks
@@ -35,7 +35,7 @@ autogroove/
 ├── .github/                  # CI, release, nightly deep checks, weekly audit, code scanning; the narrator and reporter scripts and their tests
 ├── docs/plan.md              # this plan
 ├── packages/
-│   ├── autogroove/           # MIT core
+│   ├── agentmix/           # MIT core
 │   │   ├── src/
 │   │   │   ├── index.ts      # public API only
 │   │   │   ├── types.ts      # NonEmptyArray; later Track, Stem, Bar, Note
@@ -51,7 +51,7 @@ autogroove/
 │   │   │   ├── track/        # createTrack, stem limits and caps
 │   │   │   └── mixer/        # createReactiveMixer, sections, stem and bus controls
 │   │   └── tests/            # mirrors src/; support/arbitraries.ts holds the generators
-│   └── autogroove-strudel/   # AGPL adapter
+│   └── agentmix-strudel/   # AGPL adapter
 │       ├── src/patterns/     # stepsToPattern (built); score to Strudel patterns
 │       └── tests/
 ├── apps/
@@ -69,19 +69,19 @@ The `.ref/` directory is git-ignored, so the prototype and its unlicensed drum k
 
 ## Tooling
 
-| Tool                            | Role                                                | Setup                                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Bun 1.4                         | Package manager, workspaces, script runner, bundler | `bun install --frozen-lockfile`; `bun build` for library JS; `bun build ./index.html` for the demo, `bun ./index.html` for its dev server                                                                                                                                                                                                                          |
-| TypeScript 7                    | Types and `.d.ts`                                   | Bun does not emit declarations, so each library's `build` runs `tsc -p tsconfig.build.json` with `isolatedDeclarations` after `bun build`. `tsconfig.base.json` maps `autogroove` and `autogroove-strudel` to their `src/` through `paths`, which tsc, Bun and Vitest (`resolve.tsconfigPaths`) all honor, so nothing needs a build before tests or the dev server |
-| oxlint                          | Linting                                             | `.oxlintrc.json`: Google style rules, size caps, type-aware rules through `oxlint-tsgolint`, `@stylistic` blank-line padding as a JS plugin. Bans `Math.random` in package source and Strudel imports in the core                                                                                                                                                  |
-| Prettier                        | Formatting                                          | `.prettierrc.json`: 4-space indent, single quotes; Markdown keeps 2                                                                                                                                                                                                                                                                                                |
-| markdownlint                    | Markdown structure                                  | `.markdownlint-cli2.jsonc` on the Prettier style                                                                                                                                                                                                                                                                                                                   |
-| prek                            | Git hooks                                           | `.pre-commit-config.yaml`. Pre-commit: hygiene, oxlint fix, Prettier, markdownlint, tsc, shfmt, shellcheck, actionlint, zizmor. Pre-push: the smoke tier. Hooks are grouped, so `bun run format` and `bun run lint` run one group                                                                                                                                  |
-| Vitest 5                        | Tests                                               | Root config with one project per package; tags as markers                                                                                                                                                                                                                                                                                                          |
-| fast-check + @fast-check/vitest | Property-based tests                                | `test.prop`, global run counts by tier                                                                                                                                                                                                                                                                                                                             |
-| StrykerJS                       | Mutation testing                                    | `stryker.config.json` with the Vitest runner, fixed seed and smoke tier; incremental on pull requests, full nightly, break below 80%                                                                                                                                                                                                                               |
-| publint + attw                  | Package checks                                      | `check:package` in the core verifies what npm would publish and that its types resolve                                                                                                                                                                                                                                                                             |
-| Claude Code CLI                 | Plugin checks                                       | Locked as a plugin dev dependency; `claude plugin validate --strict` in prek and CI                                                                                                                                                                                                                                                                                |
+| Tool                            | Role                                                | Setup                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bun 1.4                         | Package manager, workspaces, script runner, bundler | `bun install --frozen-lockfile`; `bun build` for library JS; `bun build ./index.html` for the demo, `bun ./index.html` for its dev server                                                                                                                                                                                                                      |
+| TypeScript 7                    | Types and `.d.ts`                                   | Bun does not emit declarations, so each library's `build` runs `tsc -p tsconfig.build.json` with `isolatedDeclarations` after `bun build`. `tsconfig.base.json` maps `agentmix` and `agentmix-strudel` to their `src/` through `paths`, which tsc, Bun and Vitest (`resolve.tsconfigPaths`) all honor, so nothing needs a build before tests or the dev server |
+| oxlint                          | Linting                                             | `.oxlintrc.json`: Google style rules, size caps, type-aware rules through `oxlint-tsgolint`, `@stylistic` blank-line padding as a JS plugin. Bans `Math.random` in package source and Strudel imports in the core                                                                                                                                              |
+| Prettier                        | Formatting                                          | `.prettierrc.json`: 4-space indent, single quotes; Markdown keeps 2                                                                                                                                                                                                                                                                                            |
+| markdownlint                    | Markdown structure                                  | `.markdownlint-cli2.jsonc` on the Prettier style                                                                                                                                                                                                                                                                                                               |
+| prek                            | Git hooks                                           | `.pre-commit-config.yaml`. Pre-commit: hygiene, oxlint fix, Prettier, markdownlint, tsc, shfmt, shellcheck, actionlint, zizmor. Pre-push: the smoke tier. Hooks are grouped, so `bun run format` and `bun run lint` run one group                                                                                                                              |
+| Vitest 5                        | Tests                                               | Root config with one project per package; tags as markers                                                                                                                                                                                                                                                                                                      |
+| fast-check + @fast-check/vitest | Property-based tests                                | `test.prop`, global run counts by tier                                                                                                                                                                                                                                                                                                                         |
+| StrykerJS                       | Mutation testing                                    | `stryker.config.json` with the Vitest runner, fixed seed and smoke tier; incremental on pull requests, full nightly, break below 80%                                                                                                                                                                                                                           |
+| publint + attw                  | Package checks                                      | `check:package` in the core verifies what npm would publish and that its types resolve                                                                                                                                                                                                                                                                         |
+| Claude Code CLI                 | Plugin checks                                       | Locked as a plugin dev dependency; `claude plugin validate --strict` in prek and CI                                                                                                                                                                                                                                                                            |
 
 Root scripts: `build`, `typecheck`, `lint`, `format`, `format:check`, `test` (standard tier), `test:smoke`, `test:deep`, `test:watch`, `mutate`, `mutate:incremental`, `release:plan`, `release:notes`, `demo:dev`, `demo:build`, `hooks`, `check` (lint, typecheck, test and build). The Makefile wraps them; `make help` lists the targets.
 
@@ -420,7 +420,7 @@ Not carried over: the claude.ai sandbox workarounds (worklet redirect, CSP patch
 - kind: `unit`, `property`, `golden`
 - cost: `slow`
 
-**Tiers** go through `AUTOGROOVE_TIER`. `vitest.config.ts` is also its own setup file, so every test worker applies the tier through `fc.configureGlobal`, and the scripts apply tag filters:
+**Tiers** go through `AGENTMIX_TIER`. `vitest.config.ts` is also its own setup file, so every test worker applies the tier through `fc.configureGlobal`, and the scripts apply tag filters:
 
 | Tier     | numRuns | Time limit per property | Filter  | Used by                                                 |
 | -------- | ------- | ----------------------- | ------- | ------------------------------------------------------- |
@@ -428,7 +428,7 @@ Not carried over: the claude.ai sandbox workarounds (worklet redirect, CSP patch
 | standard | 200     | 10 s                    | all     | `bun run test`, CI                                      |
 | deep     | 5,000   | 120 s                   | all     | `bun run test:deep`, the `Nightly Deep Checks` workflow |
 
-Failures print the fast-check seed and path, so any shrunk counterexample replays exactly. `AUTOGROOVE_SEED` fixes the seed for a whole run; mutation testing relies on it, because `@fast-check/vitest` puts the seed in each property's test name and Stryker selects tests by name.
+Failures print the fast-check seed and path, so any shrunk counterexample replays exactly. `AGENTMIX_SEED` fixes the seed for a whole run; mutation testing relies on it, because `@fast-check/vitest` puts the seed in each property's test name and Stryker selects tests by name.
 
 **Mutation testing** runs Stryker over every package's `src/`. The seed modules score 98.9%; the one survivor is an equivalent mutant (`<` to `<=` on a float boundary).
 
@@ -483,7 +483,7 @@ Failures print the fast-check seed and path, so any shrunk counterexample replay
 - The current UI is ported to modules: genre picker (including user-registered genres), energy slider, computer-sounds knob, event buttons wired through `.on()`/`emit()`, grid, code view, save track.
 - A mixer panel adds a strip per stem (fader, mute, solo, and a lock toggle cycling auto/on/off), five bus faders and a max-stems slider. Strips grey out while their stem isn't playing.
 - A "Your samples" panel takes dropped audio files. You assign each one to a kit hit, an instrument note or a one-shot role, and it's played through `createKit`, `createInstrument().sampled()` or `createOneShots()` as in-memory bytes. That makes the demo the test bench for filling gaps with your own sounds.
-- It depends on `autogroove` and `autogroove-strudel` as workspace packages.
+- It depends on `agentmix` and `agentmix-strudel` as workspace packages.
 - The samples (12 drum kits and 12 CC0 or public-domain instruments) ship from `public/`, with `CREDITS.md`.
 - `bun ./index.html` runs the dev server, and `bun build ./index.html --outdir dist` builds static output.
 

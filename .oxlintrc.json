@@ -316,15 +316,15 @@
             }
         },
         {
-            "files": ["packages/autogroove/**"],
+            "files": ["packages/agentmix/**"],
             "rules": {
                 "eslint/no-restricted-imports": [
                     "error",
                     {
                         "patterns": [
                             {
-                                "group": ["@strudel/*", "autogroove-strudel"],
-                                "message": "The core stays MIT and backend-neutral; Strudel code belongs in autogroove-strudel."
+                                "group": ["@strudel/*", "agentmix-strudel"],
+                                "message": "The core stays MIT and backend-neutral; Strudel code belongs in agentmix-strudel."
                             }
                         ]
                     }

@@ -22,8 +22,7 @@ async function main(): Promise<void> {
 
     const root = fileURLToPath(new URL('..', import.meta.url));
     const previousTag = previous === '' ? null : previous;
-    const repository =
-        process.env['GITHUB_REPOSITORY'] ?? 'rhawk117/autogroove';
+    const repository = process.env['GITHUB_REPOSITORY'] ?? 'rhawk117/agentmix';
     const notesFile = join(
         process.env['RUNNER_TEMP'] ?? tmpdir(),
         'release-notes.md',

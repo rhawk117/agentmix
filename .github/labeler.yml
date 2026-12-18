@@ -1,12 +1,12 @@
-'package:autogroove':
+'package:agentmix':
     - changed-files:
           - any-glob-to-any-file:
-                - packages/autogroove/**
+                - packages/agentmix/**
 
-'package:autogroove-strudel':
+'package:agentmix-strudel':
     - changed-files:
           - any-glob-to-any-file:
-                - packages/autogroove-strudel/**
+                - packages/agentmix-strudel/**
 
 'app:demo':
     - changed-files:

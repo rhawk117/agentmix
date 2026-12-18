@@ -1,5 +1,5 @@
 {
-    "name": "autogroove",
+    "name": "agentmix",
     "version": "0.0.0",
     "description": "Procedural dance music that reacts to events: genres, tracks, stems and a reactive mixer.",
     "keywords": [
@@ -10,14 +10,14 @@
         "strudel",
         "claude-code"
     ],
-    "homepage": "https://github.com/rhawk117/autogroove#readme",
+    "homepage": "https://github.com/rhawk117/agentmix#readme",
     "bugs": {
-        "url": "https://github.com/rhawk117/autogroove/issues"
+        "url": "https://github.com/rhawk117/agentmix/issues"
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/rhawk117/autogroove.git",
-        "directory": "packages/autogroove"
+        "url": "git+https://github.com/rhawk117/agentmix.git",
+        "directory": "packages/agentmix"
     },
     "license": "MIT",
     "author": "Ryan (https://github.com/rhawk117)",

@@ -1,4 +1,4 @@
-// MIGRATE:: drop this shim once @strudel/pattern ships its own types; until then the dist .d.ts of autogroove-strudel names an untyped package
+// MIGRATE:: drop this shim once @strudel/pattern ships its own types; until then the dist .d.ts of agentmix-strudel names an untyped package
 declare module '@strudel/pattern' {
     export interface Fraction {
         valueOf(): number;

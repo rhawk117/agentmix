@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import type { ReleasedPackage } from './plan.ts';
 
-export const RELEASED_PACKAGE_PATH = 'packages/autogroove';
+export const RELEASED_PACKAGE_PATH = 'packages/agentmix';
 
 export class ManifestError extends Error {
     override readonly name = 'ManifestError';

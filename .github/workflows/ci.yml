@@ -149,7 +149,7 @@ jobs:
               run: bun run build
 
             - name: Check the Published Package Shape (publint, attw)
-              run: bun run --filter autogroove check:package
+              run: bun run --filter agentmix check:package
 
     plugin-checks:
         name: 🔌 Plugin Checks
@@ -167,11 +167,11 @@ jobs:
               uses: $/.github/actions/setup-toolchain
 
             - name: Validate the Plugin Strictly (locked Claude Code)
-              run: bun run --filter autogroove-plugin validate
+              run: bun run --filter agentmix-plugin validate
 
             - name: Run the Mod Tests
               if: ${{ hashFiles('plugin/**/*.test.ts', 'plugin/**/*.test.tsx') != '' }}
-              run: bun run --filter autogroove-plugin test:mod
+              run: bun run --filter agentmix-plugin test:mod
 
     upload-sarif:
         if: ${{ !cancelled() && needs.quality-checks.result != 'skipped' && github.event.repository.fork != true && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CODE_SCANNING == 'true' }}

@@ -41,7 +41,7 @@ function settings(): Settings {
 
 function context(eventName: string): Context {
     return {
-        repo: { owner: 'rhawk117', repo: 'autogroove' },
+        repo: { owner: 'rhawk117', repo: 'agentmix' },
         serverUrl: 'https://github.com',
         sha: 'abcdef1234567',
         workflow: 'CI',
@@ -54,7 +54,7 @@ function context(eventName: string): Context {
                 number: PULL_REQUEST_NUMBER,
                 head: {
                     sha: 'abcdef1234567',
-                    repo: { full_name: 'rhawk117/autogroove' },
+                    repo: { full_name: 'rhawk117/agentmix' },
                 },
             },
         },

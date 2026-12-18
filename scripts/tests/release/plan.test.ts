@@ -2,20 +2,20 @@ import { describe, expect, test } from 'vitest';
 
 import { planRelease, TagTakenError } from '../../release/plan.ts';
 
-const RELEASED = { name: 'autogroove', version: '1.4.2' };
+const RELEASED = { name: 'agentmix', version: '1.4.2' };
 
 describe('planRelease', { tags: ['scripts', 'unit'] }, () => {
     test('plans the next tag and links the tag of the current version', () => {
         const plan = planRelease({
             releasedPackage: RELEASED,
             bump: 'minor',
-            existingTags: ['autogroove/v1.4.2'],
+            existingTags: ['agentmix/v1.4.2'],
         });
 
         expect(plan).toEqual({
             version: '1.5.0',
-            tag: 'autogroove/v1.5.0',
-            previousTag: 'autogroove/v1.4.2',
+            tag: 'agentmix/v1.5.0',
+            previousTag: 'agentmix/v1.4.2',
         });
     });
 
@@ -33,7 +33,7 @@ describe('planRelease', { tags: ['scripts', 'unit'] }, () => {
         const request = {
             releasedPackage: RELEASED,
             bump: 'patch',
-            existingTags: ['autogroove/v1.4.3'],
+            existingTags: ['agentmix/v1.4.3'],
         } as const;
 
         expect(() => planRelease(request)).toThrow(TagTakenError);

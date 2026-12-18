@@ -1,15 +1,15 @@
-# autogroove
+# agentmix
 
 Procedural dance music that reacts to events you name. A Bun workspace with four members:
 
-| Path                          | What it is                                                                       | License           |
-| ----------------------------- | -------------------------------------------------------------------------------- | ----------------- |
-| `packages/autogroove`         | The core: genres, tracks, stems, the reactive mixer. No audio, DOM or Strudel    | MIT               |
-| `packages/autogroove-strudel` | The adapter that plays a track with Strudel                                      | AGPL-3.0-or-later |
-| `apps/demo`                   | The browser demo, built with Bun's HTML bundler                                  | AGPL-3.0-or-later |
-| `plugin`                      | The Claude Code plugin: manifest and hooks that log session events for the mixer | AGPL-3.0-or-later |
+| Path                        | What it is                                                                       | License           |
+| --------------------------- | -------------------------------------------------------------------------------- | ----------------- |
+| `packages/agentmix`         | The core: genres, tracks, stems, the reactive mixer. No audio, DOM or Strudel    | MIT               |
+| `packages/agentmix-strudel` | The adapter that plays a track with Strudel                                      | AGPL-3.0-or-later |
+| `apps/demo`                 | The browser demo, built with Bun's HTML bundler                                  | AGPL-3.0-or-later |
+| `plugin`                    | The Claude Code plugin: manifest and hooks that log session events for the mixer | AGPL-3.0-or-later |
 
-Only `autogroove` is published to npm. The others are private.
+Only `agentmix` is published to npm. The others are private.
 
 `docs/plan.md` is the roadmap: the API to build, what replaces what, the properties to test and the definition of done. Read the section for the area you are working on before starting.
 
@@ -46,7 +46,7 @@ Vitest, Stryker and prek's hooks run on Node, at the version in `.node-version`;
 ## Rules
 
 - Add or upgrade a package only with `bun add` in the workspace that uses it (`bun add -d` at the root for tooling). `bunfig.toml` pins exact versions and enforces a 14-day release cooldown. Never use npm, npx or yarn, and never edit `bun.lock` by hand.
-- Commit with Conventional Commits, scoped to the workspace when one is affected: `feat(autogroove):`, `fix(autogroove-strudel):`, `feat(demo):`, `test:`, `ci:`, `docs:`, `chore:`.
+- Commit with Conventional Commits, scoped to the workspace when one is affected: `feat(agentmix):`, `fix(agentmix-strudel):`, `feat(demo):`, `test:`, `ci:`, `docs:`, `chore:`.
 - No em dashes in prose, docs or commit messages.
 - Ask before editing the lint, format, type-check, test or hook configuration listed under `permissions.ask` in `.claude/settings.json`.
 

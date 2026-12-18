@@ -120,7 +120,7 @@ repos:
           - id: plugin-validate
             name: claude plugin validate --strict
             language: system
-            entry: bun run --filter autogroove-plugin validate
+            entry: bun run --filter agentmix-plugin validate
             files: ^plugin/
             pass_filenames: false
             groups: [plugin, lint]

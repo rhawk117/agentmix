@@ -1,8 +1,8 @@
 {
-    "name": "autogroove-strudel",
+    "name": "agentmix-strudel",
     "version": "0.0.0",
     "private": true,
-    "description": "Plays autogroove tracks with Strudel.",
+    "description": "Plays agentmix tracks with Strudel.",
     "license": "AGPL-3.0-or-later",
     "type": "module",
     "sideEffects": false,
@@ -21,6 +21,6 @@
     },
     "dependencies": {
         "@strudel/pattern": "1.3.0",
-        "autogroove": "workspace:*"
+        "agentmix": "workspace:*"
     }
 }
