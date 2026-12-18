@@ -1,0 +1,17 @@
+{
+    "name": "agentmix",
+    "displayName": "Agentmix",
+    "version": "0.0.0",
+    "description": "Procedural dance music that follows your Claude Code session: prompts, tool calls, subagents and compaction drive the mix.",
+    "author": {
+        "name": "Ryan",
+        "url": "https://github.com/rhawk117"
+    },
+    "homepage": "https://github.com/rhawk117/agentmix",
+    "repository": "https://github.com/rhawk117/agentmix",
+    "license": "Apache-2.0",
+    "keywords": ["music", "procedural", "strudel", "session"],
+    "network": {
+        "hosts": []
+    }
+}

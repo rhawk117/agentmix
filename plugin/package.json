@@ -1,0 +1,15 @@
+{
+    "name": "agentmix-plugin",
+    "version": "0.0.0",
+    "private": true,
+    "license": "Apache-2.0",
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc -p tsconfig.json",
+        "validate": "claude plugin validate . --strict",
+        "test:mod": "claude plugin test ."
+    },
+    "devDependencies": {
+        "@anthropic-ai/claude-code": "2.1.337"
+    }
+}

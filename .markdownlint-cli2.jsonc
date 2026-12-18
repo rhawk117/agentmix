@@ -1,0 +1,20 @@
+// Markdown structure checks. Prettier owns layout, so the rules that conflict with it stay off.
+{
+    "config": {
+        "extends": "markdownlint/style/prettier",
+        // Rule files use XML-style tags.
+        "no-inline-html": false,
+        // Rule files open with YAML frontmatter and have no top-level heading.
+        "first-line-heading": false,
+        "no-duplicate-heading": { "siblings_only": true },
+    },
+    "ignores": [
+        "node_modules/**",
+        ".ref/**",
+        "**/dist/**",
+        ".claude/!(CLAUDE.md|rules)/**",
+        ".claude/!(CLAUDE.md|rules)",
+        "coverage/**",
+        ".cache/**",
+    ],
+}

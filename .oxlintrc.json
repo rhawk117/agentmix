@@ -1,0 +1,349 @@
+{
+    // NOTE:: Google TypeScript Style Guide https://google.github.io/styleguide/tsguide.html plus the house rules in .claude/rules/typescript.md; each rule there names the lint rule that enforces it
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "vitest"],
+    "jsPlugins": ["@stylistic/eslint-plugin", "eslint-plugin-sonarjs"],
+    "options": {
+        "typeAware": true,
+        "denyWarnings": true,
+        "reportUnusedDisableDirectives": "error"
+    },
+    "categories": {
+        "correctness": "error",
+        "suspicious": "error",
+        "perf": "error"
+    },
+    "ignorePatterns": [
+        "node_modules/",
+        "**/dist/**",
+        ".ref/",
+        ".cache/",
+        "coverage/"
+    ],
+    "rules": {
+        "eslint/curly": ["error", "all"],
+        "eslint/default-case": "error",
+        "eslint/default-case-last": "error",
+        "eslint/eqeqeq": [
+            "error",
+            "always",
+            {
+                "null": "ignore"
+            }
+        ],
+        "eslint/func-style": [
+            "error",
+            "declaration",
+            {
+                "allowArrowFunctions": false,
+                "allowTypeAnnotation": true
+            }
+        ],
+        "eslint/guard-for-in": "error",
+        "eslint/id-match": ["error", "^[A-Za-z0-9_$]*$"],
+        "eslint/max-depth": ["error", 3],
+        "eslint/max-lines": [
+            "error",
+            {
+                "max": 300,
+                "skipBlankLines": true,
+                "skipComments": true
+            }
+        ],
+        "eslint/max-nested-callbacks": ["error", 3],
+        "eslint/max-params": ["error", 2],
+        "eslint/max-statements": ["error", 25],
+        "eslint/no-array-constructor": "error",
+        "eslint/no-console": "error",
+        "eslint/no-else-return": "error",
+        "eslint/no-empty": "error",
+        "eslint/no-extend-native": "error",
+        "eslint/no-implicit-coercion": [
+            "error",
+            {
+                "boolean": false,
+                "number": true,
+                "string": true
+            }
+        ],
+        "eslint/no-lonely-if": "error",
+        "eslint/no-multi-str": "error",
+        "eslint/no-negated-condition": "error",
+        "eslint/no-nested-ternary": "error",
+        "eslint/no-new-func": "error",
+        "eslint/no-new-wrappers": "error",
+        "eslint/no-object-constructor": "error",
+        "eslint/no-param-reassign": "error",
+        "eslint/no-proto": "error",
+        "eslint/no-restricted-globals": [
+            "error",
+            {
+                "name": "parseFloat",
+                "message": "Use Number() and check for NaN."
+            }
+        ],
+        "eslint/no-undefined": "error",
+        "eslint/no-unused-vars": [
+            "error",
+            {
+                "args": "after-used",
+                "argsIgnorePattern": "^$"
+            }
+        ],
+        "eslint/no-useless-constructor": "error",
+        "eslint/no-useless-return": "error",
+        "eslint/no-var": "error",
+        "eslint/object-shorthand": "error",
+        "eslint/one-var": ["error", "never"],
+        "eslint/prefer-arrow-callback": "error",
+        "eslint/prefer-const": "error",
+        "eslint/prefer-object-has-own": "error",
+        "eslint/prefer-rest-params": "error",
+        "eslint/prefer-spread": "error",
+        "eslint/prefer-template": "error",
+        "import/first": "error",
+        "import/no-cycle": "error",
+        "import/no-default-export": "error",
+        "import/no-mutable-exports": "error",
+        "typescript/array-type": [
+            "error",
+            {
+                "default": "array-simple"
+            }
+        ],
+        "typescript/await-thenable": "error",
+        "typescript/ban-ts-comment": [
+            "error",
+            {
+                "ts-expect-error": true,
+                "ts-ignore": true,
+                "ts-nocheck": true,
+                "ts-check": false
+            }
+        ],
+        "typescript/consistent-type-assertions": [
+            "error",
+            {
+                "assertionStyle": "never"
+            }
+        ],
+        "typescript/consistent-type-definitions": ["error", "interface"],
+        "typescript/consistent-type-exports": "error",
+        "typescript/consistent-type-imports": "error",
+        "typescript/explicit-member-accessibility": [
+            "error",
+            {
+                "accessibility": "no-public"
+            }
+        ],
+        "typescript/no-deprecated": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-floating-promises": "error",
+        "typescript/no-magic-numbers": [
+            "error",
+            {
+                "ignore": [-1, 0, 1],
+                "ignoreArrayIndexes": true,
+                "ignoreDefaultValues": true,
+                "ignoreEnums": true,
+                "ignoreNumericLiteralTypes": true,
+                "ignoreReadonlyClassProperties": true,
+                "ignoreTypeIndexes": true
+            }
+        ],
+        "typescript/no-misused-promises": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-non-null-assertion": "error",
+        "typescript/no-unnecessary-condition": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error",
+        "typescript/only-throw-error": "error",
+        "typescript/parameter-properties": [
+            "error",
+            { "prefer": "class-property" }
+        ],
+        "typescript/prefer-nullish-coalescing": "error",
+        "typescript/prefer-optional-chain": "error",
+        "typescript/prefer-readonly": "error",
+        "typescript/require-await": "error",
+        "typescript/return-await": "error",
+        "typescript/strict-boolean-expressions": "error",
+        "typescript/switch-exhaustiveness-check": "error",
+        "unicorn/custom-error-definition": "error",
+        "unicorn/filename-case": [
+            "error",
+            {
+                "case": "snakeCase"
+            }
+        ],
+        "unicorn/max-nested-calls": [
+            "error",
+            {
+                "max": 2
+            }
+        ],
+        "unicorn/no-array-callback-reference": "error",
+        "unicorn/no-array-for-each": "error",
+        "unicorn/no-negation-in-equality-check": "error",
+        "unicorn/no-null": "off",
+        "unicorn/no-static-only-class": "error",
+        "unicorn/no-useless-undefined": "error",
+        "unicorn/numeric-separators-style": "error",
+        "unicorn/prefer-at": "error",
+        "unicorn/prefer-number-properties": "error",
+        "unicorn/prefer-string-slice": "error",
+        "unicorn/throw-new-error": "error",
+        "vitest/no-standalone-expect": [
+            "error",
+            {
+                "additionalTestBlockFunctions": [
+                    "test",
+                    "test.prop",
+                    "test.each"
+                ]
+            }
+        ],
+        "@stylistic/padding-line-between-statements": [
+            "error",
+            {
+                "blankLine": "always",
+                "prev": "import",
+                "next": "*"
+            },
+            {
+                "blankLine": "any",
+                "prev": "import",
+                "next": "import"
+            },
+            {
+                "blankLine": "always",
+                "prev": ["const", "let"],
+                "next": "*"
+            },
+            {
+                "blankLine": "any",
+                "prev": ["const", "let"],
+                "next": ["const", "let"]
+            },
+            {
+                "blankLine": "always",
+                "prev": "block-like",
+                "next": "*"
+            },
+            {
+                "blankLine": "always",
+                "prev": "*",
+                "next": ["return", "throw"]
+            }
+        ],
+        "sonarjs/assertions-in-test-cases": "error",
+        "sonarjs/async-test-assertions": "error",
+        "sonarjs/code-eval": "error",
+        "sonarjs/cognitive-complexity": ["error", 8],
+        "sonarjs/constructor-for-side-effects": "error",
+        "sonarjs/explicit-test-skip": "error",
+        "sonarjs/fixme-tag": "error",
+        "sonarjs/function-inside-loop": "error",
+        "sonarjs/generator-without-yield": "error",
+        "sonarjs/inconsistent-function-call": "error",
+        "sonarjs/inverted-assertion-arguments": "error",
+        "sonarjs/max-switch-cases": "error",
+        "sonarjs/no-all-duplicated-branches": "error",
+        "sonarjs/no-dead-store": "error",
+        "sonarjs/no-duplicate-parameterized-test-case": "error",
+        "sonarjs/no-duplicate-test-title": "error",
+        "sonarjs/no-duplicated-branches": "error",
+        "sonarjs/no-element-overwrite": "error",
+        "sonarjs/no-empty-collection": "error",
+        "sonarjs/no-empty-parameterized-test-dataset": "error",
+        "sonarjs/no-empty-test-title": "error",
+        "sonarjs/no-exclusive-tests": "error",
+        "sonarjs/no-floating-point-equality": "error",
+        "sonarjs/no-gratuitous-expressions": "error",
+        "sonarjs/no-hardcoded-passwords": "error",
+        "sonarjs/no-hardcoded-secrets": "error",
+        "sonarjs/no-identical-conditions": "error",
+        "sonarjs/no-identical-expressions": "error",
+        "sonarjs/no-identical-functions": "error",
+        "sonarjs/no-ignored-exceptions": "error",
+        "sonarjs/no-incomplete-assertions": "error",
+        "sonarjs/no-invariant-returns": "error",
+        "sonarjs/no-inverted-boolean-check": "error",
+        "sonarjs/no-nested-assignment": "error",
+        "sonarjs/no-nested-conditional": "error",
+        "sonarjs/no-nested-functions": "error",
+        "sonarjs/no-nested-template-literals": "error",
+        "sonarjs/no-parameter-reassignment": "error",
+        "sonarjs/no-redundant-assignments": "error",
+        "sonarjs/no-redundant-boolean": "error",
+        "sonarjs/no-redundant-jump": "error",
+        "sonarjs/no-same-argument-assert": "error",
+        "sonarjs/no-same-line-conditional": "error",
+        "sonarjs/no-skipped-tests": "error",
+        "sonarjs/no-trivial-assertions": "error",
+        "sonarjs/no-unthrown-error": "error",
+        "sonarjs/no-unused-collection": "error",
+        "sonarjs/no-use-of-empty-return-value": "error",
+        "sonarjs/no-useless-catch": "error",
+        "sonarjs/prefer-default-last": "error",
+        "sonarjs/prefer-single-boolean-return": "error",
+        "sonarjs/prefer-specific-assertions": "error",
+        "sonarjs/prefer-type-guard": "error",
+        "sonarjs/pseudo-random": "error",
+        "sonarjs/redundant-type-aliases": "error",
+        "sonarjs/stable-tests": "error",
+        "sonarjs/stateful-regex": "error",
+        "sonarjs/super-linear-regex": "error",
+        "sonarjs/todo-tag": "error",
+        "sonarjs/use-type-alias": "error",
+        "sonarjs/vitest-mock-at-module-scope": "error"
+    },
+    "overrides": [
+        {
+            "files": ["packages/**/src/**"],
+            "rules": {
+                "eslint/no-restricted-properties": [
+                    "error",
+                    {
+                        "object": "Math",
+                        "property": "random",
+                        "message": "Draw from the track's Rng so the same seed always plays the same music."
+                    }
+                ]
+            }
+        },
+        {
+            "files": ["packages/agentmix/**"],
+            "rules": {
+                "eslint/no-restricted-imports": [
+                    "error",
+                    {
+                        "patterns": [
+                            {
+                                "group": ["@strudel/*", "agentmix-strudel"],
+                                "message": "The core stays Apache-2.0 and backend-neutral; Strudel code belongs in agentmix-strudel."
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "files": ["*.config.ts"],
+            "rules": {
+                "import/no-default-export": "off",
+                "typescript/no-magic-numbers": "off"
+            }
+        },
+        {
+            "files": ["**/tests/**", "vitest.*.ts"],
+            "rules": {
+                "typescript/no-magic-numbers": "off",
+                "eslint/max-statements": "off"
+            }
+        }
+    ]
+}

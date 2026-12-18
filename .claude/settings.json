@@ -1,0 +1,68 @@
+{
+    "permissions": {
+        "ask": [
+            "Edit(.oxlintrc.json)",
+            "Edit(.prettierrc.json)",
+            "Edit(.prettierignore)",
+            "Edit(.markdownlint-cli2.jsonc)",
+            "Edit(.pre-commit-config.yaml)",
+            "Edit(.shellcheckrc)",
+            "Edit(tsconfig.base.json)",
+            "Edit(vitest.config.ts)",
+            "Edit(bunfig.toml)",
+            "Edit(.node-version)",
+            "Edit(.github/actionlint.yaml)",
+            "Edit(.claude/CLAUDE.md)",
+            "Edit(.claude/settings.json)",
+            "Edit(.claude/hooks/**)",
+            "Edit(stryker.config.json)",
+            "Edit(plugin/.claude-plugin/plugin.json)",
+            "Edit(plugin/hooks/hooks.json)"
+        ],
+        "deny": ["Edit(bun.lock)"]
+    },
+    "hooks": {
+        "PreToolUse": [
+            {
+                "matcher": "Edit|Write|MultiEdit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash",
+                        "args": [
+                            "${CLAUDE_PROJECT_DIR}/.claude/hooks/suppressions.sh"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write|MultiEdit",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash",
+                        "args": [
+                            "${CLAUDE_PROJECT_DIR}/.claude/hooks/format.sh"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "Stop": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "bash",
+                        "args": [
+                            "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_checks.sh"
+                        ],
+                        "timeout": 300
+                    }
+                ]
+            }
+        ]
+    }
+}

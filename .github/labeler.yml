@@ -1,0 +1,72 @@
+'package:agentmix':
+    - changed-files:
+          - any-glob-to-any-file:
+                - packages/agentmix/**
+
+'package:agentmix-strudel':
+    - changed-files:
+          - any-glob-to-any-file:
+                - packages/agentmix-strudel/**
+
+'app:demo':
+    - changed-files:
+          - any-glob-to-any-file:
+                - apps/demo/**
+
+'plugin':
+    - changed-files:
+          - any-glob-to-any-file:
+                - plugin/**
+
+scripts:
+    - changed-files:
+          - any-glob-to-any-file:
+                - scripts/**
+                - .github/scripts/**
+                - Makefile
+
+tests:
+    - changed-files:
+          - any-glob-to-any-file:
+                - '**/tests/**'
+                - vitest.config.ts
+                - stryker.config.json
+
+tooling:
+    - changed-files:
+          - any-glob-to-any-file:
+                - .pre-commit-config.yaml
+                - .oxlintrc.json
+                - .prettierrc.json
+                - .prettierignore
+                - .markdownlint-cli2.jsonc
+                - .shellcheckrc
+                - tsconfig*.json
+                - '**/tsconfig*.json'
+                - osv-scanner.toml
+                - Makefile
+
+github:
+    - changed-files:
+          - any-glob-to-any-file:
+                - .github/**
+
+claude-config:
+    - changed-files:
+          - any-glob-to-any-file:
+                - .claude/**
+
+docs:
+    - changed-files:
+          - any-glob-to-any-file:
+                - docs/**
+                - '**/*.md'
+
+supply-chain:
+    - changed-files:
+          - any-glob-to-any-file:
+                - '**/package.json'
+                - bun.lock
+                - bunfig.toml
+                - .node-version
+                - .github/dependabot.yml
