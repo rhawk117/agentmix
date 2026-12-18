@@ -1,0 +1,8 @@
+.ref
+.cache
+node_modules
+dist
+coverage
+bun.lock
+reports
+.stryker-tmp
