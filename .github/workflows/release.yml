@@ -1,0 +1,139 @@
+name: Release
+on:
+    workflow_dispatch:
+        inputs:
+            bump:
+                description: Version part of packages/autogroove/package.json to bump
+                required: true
+                type: choice
+                options: [patch, minor, major]
+
+permissions: {}
+
+concurrency:
+    group: release-${{ github.repository }}
+    cancel-in-progress: false
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    release-guard:
+        name: 🛡️ Validate Release Context
+        runs-on: ubuntu-24.04
+        timeout-minutes: 2
+        permissions: {}
+        env:
+            REPOSITORY_IS_FORK: ${{ github.event.repository.fork }}
+        steps:
+            - name: Refuse Forks and Branches Other Than Main
+              run: |
+                  if [[ "$REPOSITORY_IS_FORK" != false ]]; then
+                    echo "::error::Releases are disabled in forks."
+                    exit 1
+                  fi
+
+                  if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+                    echo "::error::Releases must originate from main."
+                    exit 1
+                  fi
+
+    verify:
+        name: ✅ Verify
+        needs: [release-guard]
+        permissions:
+            contents: read
+            actions: read
+            security-events: write
+            pull-requests: write
+        uses: $/.github/workflows/ci.yml
+
+    publish:
+        name: 🚀 Publish autogroove
+        needs: [verify]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        environment: release
+        permissions:
+            contents: write
+            id-token: write
+        env:
+            BUMP: ${{ inputs.bump }}
+            GIT_AUTHOR_NAME: github-actions[bot]
+            GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+            GIT_COMMITTER_NAME: github-actions[bot]
+            GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        steps:
+            - name: Checkout Main with Tags
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  persist-credentials: true # zizmor: ignore[artipacked] the job pushes the release commit and tag
+
+            - name: Setup Toolchain
+              uses: $/.github/actions/setup-toolchain
+
+            - name: Plan the Version and Check the Tag Is Free
+              id: plan
+              run: bun run release:plan "$BUMP"
+
+            - name: Bump packages/autogroove/package.json
+              working-directory: packages/autogroove
+              env:
+                  VERSION: ${{ steps.plan.outputs.version }}
+              run: |
+                  bun pm version "$VERSION" --no-git-tag-version
+                  bun run prettier --write package.json
+
+            - name: Record the New Version in the Lockfile
+              run: bun install --lockfile-only
+
+            - name: Build and Check the Package
+              run: |
+                  bun run --filter autogroove build
+                  bun run --filter autogroove check:package
+
+            - name: Commit and Tag the Release Locally
+              id: commit
+              env:
+                  TAG: ${{ steps.plan.outputs.tag }}
+              run: |
+                  git add packages/autogroove/package.json bun.lock
+                  git commit --message "release: ${TAG}"
+                  git tag --annotate --message "${TAG}" "${TAG}"
+                  echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+            - name: Push the Release Commit and Tag Together
+              env:
+                  TAG: ${{ steps.plan.outputs.tag }}
+              run: git push --atomic origin HEAD:refs/heads/main "refs/tags/${TAG}"
+
+            - name: Publish to npm with Provenance (trusted publishing)
+              working-directory: packages/autogroove
+              run: npm publish --access public
+
+            - name: Write the Release Notes
+              id: notes
+              env:
+                  TAG: ${{ steps.plan.outputs.tag }}
+                  SHA: ${{ steps.commit.outputs.sha }}
+                  PREVIOUS_TAG: ${{ steps.plan.outputs.previous-tag }}
+              run: bun run release:notes "$TAG" "$SHA" "$PREVIOUS_TAG"
+
+            - name: Generate the SBOM
+              uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+              with:
+                  path: packages/autogroove
+                  format: spdx-json
+                  output-file: ${{ runner.temp }}/autogroove.spdx.json
+                  upload-artifact: false
+                  upload-release-assets: false
+
+            - name: Publish the GitHub Release with the SBOM Attached
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ steps.plan.outputs.tag }}
+                  NOTES_FILE: ${{ steps.notes.outputs.notes-file }}
+                  SBOM_FILE: ${{ runner.temp }}/autogroove.spdx.json
+              run: gh release create "$TAG" "$SBOM_FILE" --verify-tag --title "$TAG" --notes-file "$NOTES_FILE"

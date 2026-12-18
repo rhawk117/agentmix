@@ -1,0 +1,135 @@
+name: Nightly Deep Checks
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: '17 7 * * *'
+
+permissions: {}
+
+concurrency:
+    group: nightly-${{ github.repository }}
+    cancel-in-progress: false
+
+defaults:
+    run:
+        shell: bash
+
+jobs:
+    deep-properties:
+        if: ${{ github.event.repository.fork != true }}
+        name: 🧪 Tests (deep tier)
+        runs-on: ubuntu-24.04
+        timeout-minutes: 60
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Toolchain
+              uses: $/.github/actions/setup-toolchain
+
+            - name: Run Every Property at the Deep Tier
+              run: bun run test:deep -- --reporter=default --reporter=json --outputFile.json=reports/vitest/deep.json
+
+            - name: Preserve the Test Report
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: deep-properties-report
+                  path: reports/vitest/deep.json
+                  retention-days: 30
+                  if-no-files-found: warn
+
+    mutation:
+        if: ${{ github.event.repository.fork != true }}
+        name: 🧬 Mutation Tests (full)
+        runs-on: ubuntu-24.04
+        timeout-minutes: 90
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup Toolchain
+              uses: $/.github/actions/setup-toolchain
+
+            - name: Mutate Every Source File
+              run: bun run mutate:incremental -- --force
+
+            - name: Save the Mutation Baseline for Pull Requests
+              if: ${{ !cancelled() && hashFiles('reports/mutation/stryker-incremental.json') != '' }}
+              uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+              with:
+                  path: reports/mutation/stryker-incremental.json
+                  key: stryker-incremental-${{ github.ref_name }}-${{ github.run_id }}
+
+            - name: Preserve the Mutation Reports
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: mutation-report
+                  path: |
+                      reports/mutation/mutation.json
+                      reports/mutation/mutation.html
+                  retention-days: 30
+                  if-no-files-found: warn
+
+    report-deep-properties:
+        if: ${{ always() && !cancelled() && github.event.repository.fork != true }}
+        name: 📣 Report Deep Properties
+        needs: [deep-properties]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            actions: read
+            issues: write
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Open, Update or Close the Tracking Issue
+              run: bash ./.github/scripts/report-scheduled-run.sh
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  ISSUE_TITLE: Nightly deep property tests failed
+                  RUN_RESULT: ${{ needs.deep-properties.result }}
+                  FINDINGS_FORMAT: vitest
+                  FINDINGS_ARTIFACT: deep-properties-report
+                  FINDINGS_NAME: deep.json
+
+    report-mutation:
+        if: ${{ always() && !cancelled() && github.event.repository.fork != true }}
+        name: 📣 Report Mutation Score
+        needs: [mutation]
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: read
+            actions: read
+            issues: write
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+
+            - name: Open, Update or Close the Tracking Issue
+              run: bash ./.github/scripts/report-scheduled-run.sh
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  ISSUE_TITLE: Nightly mutation score fell below the threshold
+                  RUN_RESULT: ${{ needs.mutation.result }}
+                  FINDINGS_FORMAT: stryker
+                  FINDINGS_ARTIFACT: mutation-report
+                  FINDINGS_NAME: mutation.json
